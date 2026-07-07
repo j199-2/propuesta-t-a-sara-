@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Comercial | Actefic → Pica Pollo Tía Sara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                        accent: {
+                            gold: '#D4A843',
+                            goldLight: '#E8C76A',
+                            goldDark: '#B8912E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #1f2937;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .doc-page {
+            background: white;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 0 60px rgba(0,0,0,0.08), 0 0 120px rgba(0,0,0,0.04);
+            position: relative;
+        }
+
+        .doc-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #D4A843, #B8912E, #D4A843);
+            z-index: 10;
+        }
+
+        .gold-line {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #D4A843, transparent);
+        }
+
+        .gold-line-left {
+            height: 3px;
+            width: 60px;
+            background: linear-gradient(to right, #D4A843, #E8C76A);
+        }
+
+        .section-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            line-height: 1;
+            position: absolute;
+            top: -0.5rem;
+            left: -0.5rem;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .pricing-table th {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: white;
+            padding: 14px 20px;
+            text-align: left;
+            font-weight: 500;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .pricing-table th:last-child { text-align: right; }
+        .pricing-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+            color: #374151;
+        }
+        .pricing-table td:last-child {
+            text-align: right;
+            font-weight: 600;
+            color: #1e293b;
+            font-variant-numeric: tabular-nums;
+        }
+        .pricing-table tr:last-child td { border-bottom: none; }
+        .pricing-table tbody tr { transition: background 0.2s ease; }
+        .pricing-table tbody tr:hover { background: #f8fafc; }
+
+        .total-row td {
+            background: linear-gradient(135deg, #fefce8, #fef9c3) !important;
+            border-top: 2px solid #D4A843;
+            font-size: 0.95rem !important;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+        }
+        .check-icon {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, #D4A843, #E8C76A);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+
+        .callout {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-left: 3px solid #D4A843;
+            border-radius: 0 8px 8px 0;
+            padding: 20px 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, #D4A843, #E8C76A);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        .stat-card:hover::after { transform: scaleX(1); }
+        .stat-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+
+        .side-nav {
+            position: fixed;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .side-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        .side-dot.active {
+            background: #D4A843;
+            box-shadow: 0 0 0 4px rgba(212, 168, 67, 0.2);
+        }
+        .side-dot .tooltip {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .side-dot:hover .tooltip { opacity: 1; }
+
+        @media print {
+            .side-nav, .top-bar, .no-print { display: none !important; }
+            .doc-page { box-shadow: none; max-width: 100%; }
+            .doc-page::before { display: none; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+        }
+
+        @media (max-width: 1200px) {
+            .side-nav { display: none; }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .flow-arrow {
+            color: #D4A843;
+            font-size: 1.5rem;
+            animation: pulse-arrow 2s ease-in-out infinite;
+        }
+        @keyframes pulse-arrow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(212, 168, 67, 0.03);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        .badge-premium {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #fefce8, #fef9c3);
+            color: #92400e;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid #fde68a;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 1.5s cubic-bezier(0.5, 0, 0, 1);
+            width: 0;
+        }
+        .progress-fill.active-70 { width: 70%; }
+        .progress-fill.active-30 { width: 30%; }
+
+        .signature-line {
+            border-bottom: 1px solid #374151;
+            width: 250px;
+            margin-top: 48px;
+        }
+
+        .ig-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.7rem;
+            transition: color 0.2s ease;
+        }
+        .ig-link:hover { color: #D4A843; }
+
+        /* Logo styling */
+        .logo-actefic {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
+        .logo-actefic-sm {
+            height: 28px;
+            width: auto;
+            object-fit: contain;
+        }
+        .logo-actefic-footer {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+        .logo-actefic-dark {
+            filter: brightness(0) invert(1);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Side Navigation Dots -->
+<nav class="side-nav" id="sideNav">
+    <div class="side-dot active" data-section="header"><span class="tooltip">Inicio</span></div>
+    <div class="side-dot" data-section="section-1"><span class="tooltip">Diagnóstico</span></div>
+    <div class="side-dot" data-section="section-2"><span class="tooltip">Desafío</span></div>
+    <div class="side-dot" data-section="section-3"><span class="tooltip">Modelo</span></div>
+    <div class="side-dot" data-section="section-4"><span class="tooltip">Solución</span></div>
+    <div class="side-dot" data-section="section-5"><span class="tooltip">Inversión</span></div>
+    <div class="side-dot" data-section="section-6"><span class="tooltip">Conclusión</span></div>
+</nav>
+
+<!-- Top Bar -->
+<div class="top-bar fixed top-0 left-0 w-full z-40 bg-white/80 backdrop-blur-xl border-b border-gray-100 no-print">
+    <div class="max-w-[900px] mx-auto px-6 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <img src="https://i.pinimg.com/1200x/c0/d1/bd/c0d1bdc4ffbba8e5a7292e587202168e.jpg" alt="Actefic Consultores" class="logo-actefic-sm rounded">
+            <span class="text-xs text-brand-500 font-medium">Actefic Consultores</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="text-xs text-brand-400">Propuesta Confidencial</span>
+            <button onclick="window.print()" class="flex items-center gap-2 text-xs font-medium text-brand-600 hover:text-brand-800 transition-colors px-3 py-1.5 rounded-lg hover:bg-brand-50">
+                <span class="iconify" data-icon="lucide:printer" data-width="14"></span>
+                Imprimir
+            </button>
+            <button onclick="downloadPDF()" class="flex items-center gap-2 text-xs font-medium text-white bg-brand-800 hover:bg-brand-900 transition-colors px-3 py-1.5 rounded-lg">
+                <span class="iconify" data-icon="lucide:download" data-width="14"></span>
+                PDF
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Main Document -->
+<div class="doc-page mt-14" id="document">
+
+    <!-- ===== HEADER / COVER ===== -->
+    <header id="header" class="relative overflow-hidden px-10 pt-16 pb-14" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);">
+        <div class="watermark">ACTEFIC</div>
+
+        <div class="absolute top-0 right-0 w-64 h-64 rounded-full opacity-10" style="background: radial-gradient(circle, #D4A843, transparent 70%); transform: translate(30%, -30%);"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 rounded-full opacity-5" style="background: radial-gradient(circle, #D4A843, transparent 70%); transform: translate(-30%, 30%);"></div>
+
+        <div class="relative z-10">
+            <div class="flex items-center justify-between mb-12 reveal">
+                <div class="badge-premium" style="background: rgba(212,168,67,0.15); color: #E8C76A; border-color: rgba(212,168,67,0.3);">
+                    <span class="iconify" data-icon="lucide:shield-check" data-width="12"></span>
+                    Propuesta Confidencial
+                </div>
+                <span class="text-brand-400 text-xs tracking-wider uppercase">Ref. PPTS-2026-001</span>
+            </div>
+
+            <!-- Logo + Title area -->
+            <div class="flex flex-col md:flex-row md:items-start md:gap-8 mb-8">
+                <div class="reveal delay-100 mb-4 md:mb-0 flex-shrink-0">
+                    <div class="w-16 h-16 rounded-2xl overflow-hidden bg-white/10 backdrop-blur-sm border border-white/20 p-1.5">
+                        <img src="https://i.pinimg.com/1200x/c0/d1/bd/c0d1bdc4ffbba8e5a7292e587202168e.jpg" alt="Actefic Consultores" class="w-full h-full object-contain">
+                    </div>
+                </div>
+                <div class="max-w-xl">
+                    <div class="reveal delay-100">
+                        <p class="text-accent-gold font-medium text-sm tracking-wider uppercase mb-4">Propuesta de Posicionamiento Digital e Infraestructura Institucional</p>
+                    </div>
+                    <h1 class="reveal delay-200 font-serif text-white text-4xl md:text-5xl font-bold leading-tight mb-6" style="letter-spacing: -0.025em;">
+                        Plataforma Web Centralizada para <span class="text-accent-gold">Blindaje de Marca</span> y Estructura de Franquicias
+                    </h1>
+                    <div class="gold-line-left mb-6 reveal delay-300"></div>
+                    <p class="text-brand-300 text-base leading-relaxed max-w-md reveal delay-300">
+                        Infraestructura digital premium para escalar el modelo de franquicias con control absoluto sobre la marca y el ecosistema de ventas.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10">
+                <div class="reveal delay-100 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="iconify text-accent-gold" data-icon="lucide:building-2" data-width="16"></span>
+                        <span class="text-brand-400 text-xs uppercase tracking-wider">Para</span>
+                    </div>
+                    <p class="text-white text-sm font-medium">Pica Pollo Tía Sara</p>
+                    <p class="text-brand-400 text-xs mt-1">Dirección Ejecutiva y Depto. de Expansión</p>
+                </div>
+                <div class="reveal delay-200 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="iconify text-accent-gold" data-icon="lucide:user-tie" data-width="16"></span>
+                        <span class="text-brand-400 text-xs uppercase tracking-wider">De</span>
+                    </div>
+                    <p class="text-white text-sm font-medium">Joan Cuevas</p>
+                    <p class="text-brand-400 text-xs mt-1">Actefic Consultores Empresariales y Digital</p>
+                </div>
+                <div class="reveal delay-300 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="iconify text-accent-gold" data-icon="lucide:calendar" data-width="16"></span>
+                        <span class="text-brand-400 text-xs uppercase tracking-wider">Fecha</span>
+                    </div>
+                    <p class="text-white text-sm font-medium">7 de julio de 2026</p>
+                    <p class="text-brand-400 text-xs mt-1">Santiago, R.D.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== SECTION 1 ===== -->
+    <section id="section-1" class="px-10 py-16 relative">
+        <div class="section-num">01</div>
+        <div class="relative z-10">
+            <div class="reveal">
+                <p class="text-accent-gold font-medium text-xs tracking-widest uppercase mb-3">Sección 01</p>
+                <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-900 mb-2" style="letter-spacing: -0.025em;">Diagnóstico Actual y Visión Estratégica</h2>
+                <div class="gold-line-left mt-4 mb-8"></div>
+            </div>
+
+            <div class="reveal delay-100">
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Actualmente, su empresa cuenta con una sólida presencia operativa y una expansión exitosa mediante la venta de franquicias que superan el <strong class="text-brand-800">millón de pesos en valor comercial</strong>. Sin embargo, depender exclusivamente de canales de redes sociales para la comunicación digital expone a la marca a una falta de formalidad corporativa y dispersa la experiencia del cliente final.
+                </p>
+            </div>
+
+            <div class="callout reveal delay-200 mb-8">
+                <div class="flex items-start gap-3">
+                    <span class="iconify text-accent-gold mt-0.5 flex-shrink-0" data-icon="lucide:lightbulb" data-width="20"></span>
+                    <div>
+                        <p class="text-brand-800 font-medium text-sm mb-1">Insight Clave</p>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Un inversionista de alto calibre no solo adquiere una receta; <strong class="text-brand-800">compra un sistema tecnológico estandarizado y centralizado</strong> que garantice el control absoluto de la marca. Al final del día, el verdadero valor de una franquicia radica en su plataforma, su tecnología y su infraestructura, no solo en el producto.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal delay-300">
+                <p class="text-gray-600 leading-relaxed">
+                    En esta etapa de alta madurez comercial, el enfoque de Pica Pollo Tía Sara debe ser de nivel corporativo. Una empresa en expansión masiva requiere una <strong class="text-brand-800">plataforma matriz premium</strong> que proyecte e iguale la solidez institucional de sus operaciones físicas.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="mx-10"><div class="gold-line"></div></div>
+
+    <!-- ===== SECTION 2 ===== -->
+    <section id="section-2" class="px-10 py-16 relative">
+        <div class="section-num">02</div>
+        <div class="relative z-10">
+            <div class="reveal">
+                <p class="text-accent-gold font-medium text-xs tracking-widest uppercase mb-3">Sección 02</p>
+                <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-900 mb-2" style="letter-spacing: -0.025em;">El Desafío: Control del Tráfico frente a Terceros</h2>
+                <p class="text-gray-500 text-sm mt-1 mb-4">PedidosYa / Uber Eats</p>
+                <div class="gold-line-left mt-4 mb-8"></div>
+            </div>
+
+            <div class="reveal delay-100">
+                <p class="text-gray-600 leading-relaxed mb-8">
+                    Hoy en día, las aplicaciones de entrega a domicilio y agregadores lideran el internet y absorben el tráfico web de su marca. Cuando un cliente tiene hambre, busca su nombre directamente en Google y <strong class="text-brand-800">termina dentro de una plataforma de terceros</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                <div class="reveal delay-100 bg-red-50 border border-red-100 rounded-xl p-6 relative overflow-hidden">
+                    <div class="absolute top-3 right-3">
+                        <span class="iconify text-red-200" data-icon="lucide:alert-triangle" data-width="40"></span>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center mb-4">
+                            <span class="iconify text-red-500" data-icon="lucide:eye-off" data-width="20"></span>
+                        </div>
+                        <h3 class="font-semibold text-brand-900 mb-2">Pérdida de Identidad</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Su marca queda posicionada por debajo de la plataforma de pedidos, compitiendo visualmente en la misma pantalla con decenas de competidores que pautan publicidad.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="reveal delay-200 bg-red-50 border border-red-100 rounded-xl p-6 relative overflow-hidden">
+                    <div class="absolute top-3 right-3">
+                        <span class="iconify text-red-200" data-icon="lucide:trending-down" data-width="40"></span>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center mb-4">
+                            <span class="iconify text-red-500" data-icon="lucide:wallet" data-width="20"></span>
+                        </div>
+                        <h3 class="font-semibold text-brand-900 mb-2">Altas Comisiones</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Dejar que el 100% del ecosistema digital dependa de terceros destruye el margen de ganancia de sus sucursales debido a las agresivas tasas de intermediación.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal delay-300 bg-gradient-to-r from-emerald-50 to-green-50 border border-emerald-200 rounded-xl p-6">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span class="iconify text-emerald-600" data-icon="lucide:target" data-width="20"></span>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-brand-900 mb-1">La Estrategia Actefic</p>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            No se trata de eliminar a los terceros, sino de <strong class="text-brand-800">posicionar su marca por encima de ellos</strong>. Su plataforma institucional será el punto de partida centralizado donde el usuario interactúe directamente con Pica Pollo Tía Sara, decidiendo desde su propio ecosistema si consume de manera directa o si es redirigido de forma controlada.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="mx-10"><div class="gold-line"></div></div>
+
+    <!-- ===== SECTION 3 ===== -->
+    <section id="section-3" class="px-10 py-16 relative">
+        <div class="section-num">03</div>
+        <div class="relative z-10">
+            <div class="reveal">
+                <p class="text-accent-gold font-medium text-xs tracking-widest uppercase mb-3">Sección 03</p>
+                <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-900 mb-2" style="letter-spacing: -0.025em;">Modelo de Conversión Ideal</h2>
+                <p class="text-gray-500 text-sm mt-1 mb-4">Canal Propio vs. Terceros</p>
+                <div class="gold-line-left mt-4 mb-8"></div>
+            </div>
+
+            <div class="reveal delay-100 mb-10">
+                <p class="text-gray-600 leading-relaxed">
+                    Para garantizar la salud financiera de la casa matriz y asegurar el retorno de inversión de sus franquiciarios, la distribución del tráfico digital debe estructurarse bajo los siguientes objetivos:
+                </p>
+            </div>
+
+            <div class="space-y-8 mb-10">
+                <div class="reveal delay-100">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-accent-gold to-accent-goldDark flex items-center justify-center">
+                                <span class="text-white font-bold text-sm">70%</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-brand-900 text-sm">Plataforma Propia (Canal Directo)</p>
+                                <p class="text-gray-500 text-xs">Margen completo retenido</p>
+                            </div>
+                        </div>
+                        <span class="iconify text-accent-gold" data-icon="lucide:check-circle-2" data-width="20"></span>
+                    </div>
+                    <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+                        <div class="progress-fill bg-gradient-to-r from-accent-goldDark to-accent-gold" id="progress70"></div>
+                    </div>
+                    <p class="text-gray-500 text-xs mt-3 leading-relaxed">
+                        Al centralizar los pedidos, la localización y el contacto directo mediante una web institucional potenciada con un <strong class="text-brand-700">Asistente Virtual con IA</strong>, se retiene la mayor parte del margen de beneficio. El franquiciario recibe el pedido limpio, sin comisiones de intermediarios y manteniendo el control de la base de datos de los clientes.
+                    </p>
+                </div>
+
+                <div class="reveal delay-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-brand-100 flex items-center justify-center">
+                                <span class="text-brand-600 font-bold text-sm">30%</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-brand-900 text-sm">Plataformas de Terceros (Agregadores)</p>
+                                <p class="text-gray-500 text-xs">Captura y alcance secundario</p>
+                            </div>
+                        </div>
+                        <span class="iconify text-brand-400" data-icon="lucide:info" data-width="20"></span>
+                    </div>
+                    <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+                        <div class="progress-fill bg-brand-400" id="progress30"></div>
+                    </div>
+                    <p class="text-gray-500 text-xs mt-3 leading-relaxed">
+                        Estos canales deben utilizarse <strong class="text-brand-700">exclusivamente como herramientas de captura de nuevo tráfico</strong> y alcance logístico secundario, nunca como el pilar principal de facturación del negocio.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal delay-300 bg-brand-50 rounded-xl p-6 border border-brand-100">
+                <p class="text-xs text-brand-500 font-medium uppercase tracking-wider mb-4">Flujo del Cliente Ideal</p>
+                <div class="flex items-center justify-center gap-3 flex-wrap">
+                    <div class="flex items-center gap-2 bg-white px-4 py-2.5 rounded-lg border border-brand-200 shadow-sm">
+                        <span class="iconify text-brand-400" data-icon="lucide:search" data-width="16"></span>
+                        <span class="text-sm text-brand-700 font-medium">Google</span>
+                    </div>
+                    <span class="flow-arrow iconify" data-icon="lucide:chevron-right" data-width="20"></span>
+                    <div class="flex items-center gap-2 px-4 py-2.5 rounded-lg border-2 border-accent-gold bg-accent-gold/5 shadow-sm">
+                        <span class="iconify text-accent-goldDark" data-icon="lucide:globe" data-width="16"></span>
+                        <span class="text-sm text-brand-800 font-semibold">Web Propia</span>
+                    </div>
+                    <span class="flow-arrow iconify" data-icon="lucide:chevron-right" data-width="20"></span>
+                    <div class="flex items-center gap-2 bg-white px-4 py-2.5 rounded-lg border border-brand-200 shadow-sm">
+                        <span class="iconify text-brand-400" data-icon="lucide:bot" data-width="16"></span>
+                        <span class="text-sm text-brand-700 font-medium">IA Asistente</span>
+                    </div>
+                    <span class="flow-arrow iconify" data-icon="lucide:chevron-right" data-width="20"></span>
+                    <div class="flex items-center gap-2 bg-white px-4 py-2.5 rounded-lg border border-brand-200 shadow-sm">
+                        <span class="iconify text-brand-400" data-icon="lucide:store" data-width="16"></span>
+                        <span class="text-sm text-brand-700 font-medium">Sucursal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="mx-10"><div class="gold-line"></div></div>
+
+    <!-- ===== SECTION 4 ===== -->
+    <section id="section-4" class="px-10 py-16 relative">
+        <div class="section-num">04</div>
+        <div class="relative z-10">
+            <div class="reveal">
+                <p class="text-accent-gold font-medium text-xs tracking-widest uppercase mb-3">Sección 04</p>
+                <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-900 mb-2" style="letter-spacing: -0.025em;">Alcance de la Solución Premium</h2>
+                <p class="text-gray-500 text-sm mt-1 mb-4">Centralizada</p>
+                <div class="gold-line-left mt-4 mb-10"></div>
+            </div>
+
+            <div class="space-y-5">
+                <div class="reveal delay-100 group bg-white border border-gray-100 rounded-xl p-6 hover:shadow-lg hover:border-accent-gold/30 transition-all duration-300">
+                    <div class="flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-800 to-brand-900 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <span class="iconify text-white" data-icon="lucide:layout-dashboard" data-width="22"></span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <h3 class="font-semibold text-brand-900">Hub Institucional Premium</h3>
+                                <span class="badge-premium text-[0.6rem]">Core</span>
+                            </div>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Desarrollo de una plataforma web matriz con una estética corporativa impecable, fluida y de alta gama que eleve el valor percibido de la marca ante clientes e inversionistas de franquicias.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal delay-200 group bg-white border border-gray-100 rounded-xl p-6 hover:shadow-lg hover:border-accent-gold/30 transition-all duration-300">
+                    <div class="flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-800 to-brand-900 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <span class="iconify text-white" data-icon="lucide:network" data-width="22"></span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-brand-900 mb-2">Centralización del Ecosistema</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Un solo punto de acceso digital para todas las operaciones. El usuario no tiene que saltar entre diferentes perfiles de redes sociales; todo el flujo comercial se resuelve en una sola infraestructura blindada.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal delay-300 group bg-white border border-gray-100 rounded-xl p-6 hover:shadow-lg hover:border-accent-gold/30 transition-all duration-300">
+                    <div class="flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-goldDark to-accent-gold flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <span class="iconify text-white" data-icon="lucide:bot" data-width="22"></span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <h3 class="font-semibold text-brand-900">Asistente Virtual de Ventas con IA</h3>
+                                <span class="badge-premium text-[0.6rem]">Inteligencia Artificial</span>
+                            </div>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Integración de un agente inteligente en línea que atiende, asesora y canaliza la demanda hacia las respectivas sucursales de manera automatizada, garantizando que el estándar de atención sea exactamente el mismo en cualquier ubicación.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal delay-400 group bg-white border border-gray-100 rounded-xl p-6 hover:shadow-lg hover:border-accent-gold/30 transition-all duration-300">
+                    <div class="flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-800 to-brand-900 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <span class="iconify text-white" data-icon="lucide:cloud-cog" data-width="22"></span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <h3 class="font-semibold text-brand-900">Infraestructura de Nivel Internacional</h3>
+                                <span class="badge-premium text-[0.6rem]">Next.js / Vercel</span>
+                            </div>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Despliegue en servidores en la nube de alta velocidad para asegurar estabilidad total frente a picos de tráfico masivo y un posicionamiento orgánico en buscadores (SEO) superior al de los agregadores de entrega.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prototype CTA -->
+            <div class="reveal delay-300 mt-8 bg-gradient-to-r from-brand-900 to-brand-800 rounded-xl p-6 flex items-center justify-between flex-wrap gap-4">
+                <div>
+                    <p class="text-white font-medium text-sm mb-1">Explorar la arquitectura tecnológica</p>
+                    <p class="text-brand-400 text-xs">Prototipo interactivo de la interfaz de alto nivel</p>
+                </div>
+                <a href="https://pica-pollo-sara.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-accent-gold hover:bg-accent-goldDark text-white font-medium text-sm px-5 py-2.5 rounded-lg transition-colors no-underline">
+                    <span class="iconify" data-icon="lucide:external-link" data-width="16"></span>
+                    Ver Prototipo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="mx-10"><div class="gold-line"></div></div>
+
+    <!-- ===== SECTION 5 ===== -->
+    <section id="section-5" class="px-10 py-16 relative">
+        <div class="section-num">05</div>
+        <div class="relative z-10">
+            <div class="reveal">
+                <p class="text-accent-gold font-medium text-xs tracking-widest uppercase mb-3">Sección 05</p>
+                <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-900 mb-2" style="letter-spacing: -0.025em;">Inversión Estratégica e Infraestructura Continua</h2>
+                <div class="gold-line-left mt-4 mb-6"></div>
+            </div>
+
+            <div class="reveal delay-100 mb-10">
+                <p class="text-gray-600 leading-relaxed">
+                    Entendemos que el mercado gastronómico es dinámico. Las franquicias crecen, los precios cambian y los combos se actualizan constantemente. Para asegurar que su plataforma mantenga la frescura comercial y la vigencia institucional sin que su equipo deba preocuparse por el código técnico, estructuramos nuestra propuesta en dos modalidades:
+                </p>
+            </div>
+
+            <div class="reveal delay-100 mb-10">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="w-8 h-8 rounded-full bg-brand-900 text-white flex items-center justify-center text-sm font-semibold">A</span>
+                    <h3 class="font-semibold text-brand-900">Desarrollo Inicial e Implementación</h3>
+                    <span class="text-xs text-brand-400 bg-brand-50 px-2 py-0.5 rounded-full">Pago Único</span>
+                </div>
+
+                <div class="rounded-xl overflow-hidden border border-gray-200">
+                    <table class="pricing-table">
+                        <thead>
+                            <tr>
+                                <th>Componente de la Solución</th>
+                                <th>Inversión (USD)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="flex items-center gap-2">
+                                        <span class="iconify text-brand-400" data-icon="lucide:globe" data-width="16"></span>
+                                        Infraestructura Web Institucional Premium & SEO de Marca
+                                    </div>
+                                </td>
+                                <td>$1,000.00</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="flex items-center gap-2">
+                                        <span class="iconify text-accent-gold" data-icon="lucide:bot" data-width="16"></span>
+                                        Desarrollo e Integración de Asistente Virtual con IA Centralizado
+                                    </div>
+                                </td>
+                                <td>$800.00</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><span class="font-bold text-brand-900">TOTAL INVERSIÓN INICIAL</span></td>
+                                <td><span class="text-accent-goldDark text-base">$1,800.00 USD</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="reveal delay-200 mb-8">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="w-8 h-8 rounded-full bg-accent-gold text-white flex items-center justify-center text-sm font-semibold">B</span>
+                    <h3 class="font-semibold text-brand-900">Programa de Soporte, Edición y Mantenimiento</h3>
+                    <span class="text-xs text-accent-goldDark bg-amber-50 px-2 py-0.5 rounded-full">Suscripción Recurrente</span>
+                </div>
+
+                <div class="bg-gradient-to-r from-brand-900 to-brand-800 rounded-xl p-6 mb-6">
+                    <div class="flex items-end gap-2 mb-2">
+                        <span class="text-white text-4xl font-bold" style="letter-spacing: -0.025em;">$200</span>
+                        <span class="text-brand-300 text-lg mb-1">.00 USD</span>
+                        <span class="text-brand-400 text-sm mb-1.5">/ mes</span>
+                    </div>
+                    <p class="text-brand-400 text-sm">Gestión técnica activa de la plataforma</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
+                    <p class="text-xs text-brand-500 font-medium uppercase tracking-wider mb-4">Incluye</p>
+                    <div class="space-y-0">
+                        <div class="check-item border-b border-gray-100">
+                            <div class="check-icon"><span class="iconify text-white" data-icon="lucide:check" data-width="13"></span></div>
+                            <p class="text-gray-700 text-sm">Actualización y edición de precios, nuevos combos y menús de temporada.</p>
+                        </div>
+                        <div class="check-item border-b border-gray-100">
+                            <div class="check-icon"><span class="iconify text-white" data-icon="lucide:check" data-width="13"></span></div>
+                            <p class="text-gray-700 text-sm">Carga, sustitución y optimización estética de imágenes del producto y banners institucionales.</p>
+                        </div>
+                        <div class="check-item border-b border-gray-100">
+                            <div class="check-icon"><span class="iconify text-white" data-icon="lucide:check" data-width="13"></span></div>
+                            <p class="text-gray-700 text-sm">Mantenimiento y actualización del mapa centralizado por la apertura de nuevas sucursales o franquicias.</p>
+                        </div>
+                        <div class="check-item">
+                            <div class="check-icon"><span class="iconify text-white" data-icon="lucide:check" data-width="13"></span></div>
+                            <p class="text-gray-700 text-sm">Monitoreo de estabilidad en servidores cloud y optimización continua de la IA del asistente virtual.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal delay-300 grid grid-cols-3 gap-4 mt-10">
+                <div class="stat-card">
+                    <p class="text-2xl font-bold text-brand-900" style="letter-spacing: -0.025em;">$1.8K</p>
+                    <p class="text-xs text-gray-500 mt-1">Inversión Inicial</p>
+                </div>
+                <div class="stat-card">
+                    <p class="text-2xl font-bold text-accent-goldDark" style="letter-spacing: -0.025em;">$200</p>
+                    <p class="text-xs text-gray-500 mt-1">Mensual</p>
+                </div>
+                <div class="stat-card">
+                    <p class="text-2xl font-bold text-brand-900" style="letter-spacing: -0.025em;">70%</p>
+                    <p class="text-xs text-gray-500 mt-1">Margen Recuperado</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="mx-10"><div class="gold-line"></div></div>
+
+    <!-- ===== SECTION 6 ===== -->
+    <section id="section-6" class="px-10 py-16 relative">
+        <div class="section-num">06</div>
+        <div class="relative z-10">
+            <div class="reveal">
+                <p class="text-accent-gold font-medium text-xs tracking-widest uppercase mb-3">Sección 06</p>
+                <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-900 mb-2" style="letter-spacing: -0.025em;">Conclusión</h2>
+                <div class="gold-line-left mt-4 mb-8"></div>
+            </div>
+
+            <div class="reveal delay-100">
+                <p class="text-gray-600 leading-relaxed text-lg mb-8">
+                    Dar el salto de un negocio que vende comida por redes sociales a una <strong class="text-brand-800">corporación que vende franquicias de alto valor</strong> requiere blindar la infraestructura digital.
+                </p>
+            </div>
+
+            <div class="reveal delay-200 bg-gradient-to-br from-brand-50 to-amber-50 border border-accent-gold/20 rounded-xl p-8 mb-10">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-goldDark to-accent-gold flex items-center justify-center flex-shrink-0">
+                        <span class="iconify text-white" data-icon="lucide:rocket" data-width="24"></span>
+                    </div>
+                    <div>
+                        <p class="text-brand-900 font-semibold mb-2">Con este ecosistema, Pica Pollo Tía Sara adquiere:</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-start gap-2 text-gray-700 text-sm">
+                                <span class="iconify text-accent-gold mt-0.5 flex-shrink-0" data-icon="lucide:diamond" data-width="14"></span>
+                                Un <strong>activo digital premium</strong>, transferible y altamente rentable.
+                            </li>
+                            <li class="flex items-start gap-2 text-gray-700 text-sm">
+                                <span class="iconify text-accent-gold mt-0.5 flex-shrink-0" data-icon="lucide:diamond" data-width="14"></span>
+                                Una infraestructura que <strong>justifica y potencia el valor</strong> de cada franquicia otorgada.
+                            </li>
+                            <li class="flex items-start gap-2 text-gray-700 text-sm">
+                                <span class="iconify text-accent-gold mt-0.5 flex-shrink-0" data-icon="lucide:diamond" data-width="14"></span>
+                                <strong>Control absoluto</strong> sobre la marca, los datos y los márgenes de ganancia.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="mx-10"><div class="gold-line"></div></div>
+
+    <!-- ===== SIGNATURE ===== -->
+    <footer class="px-10 py-14">
+        <div class="reveal">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-14 h-14 rounded-2xl overflow-hidden bg-gray-50 border border-gray-200 p-1.5 flex-shrink-0">
+                    <img src="https://i.pinimg.com/1200x/c0/d1/bd/c0d1bdc4ffbba8e5a7292e587202168e.jpg" alt="Actefic Consultores" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <p class="font-semibold text-brand-900 text-sm">Actefic Consultores Empresariales y Digital</p>
+                    <a href="https://www.instagram.com/actefic.consultores/" target="_blank" rel="noopener noreferrer" class="ig-link">
+                        <span class="iconify" data-icon="mdi:instagram" data-width="13"></span>
+                        @actefic.consultores
+                    </a>
+                </div>
+            </div>
+
+            <div class="signature-line mb-2"></div>
+
+            <p class="font-semibold text-brand-900 text-sm">Joan Cuevas</p>
+            <p class="text-gray-500 text-xs">Director de Consultoría</p>
+            <p class="text-gray-400 text-xs mt-0.5">Actefic Consultores Empresariales y Digital</p>
+        </div>
+
+        <div class="mt-12 pt-6 border-t border-gray-100 flex items-center justify-between">
+            <p class="text-[0.65rem] text-gray-400">Documento confidencial — Propiedad de Actefic Consultores</p>
+            <p class="text-[0.65rem] text-gray-400">PPTS-2026-001 · Julio 2026</p>
+        </div>
+    </footer>
+
+</div>
+
+<!-- Toast notification -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-brand-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium opacity-0 translate-y-4 transition-all duration-300 pointer-events-none">
+    <span class="iconify" data-icon="lucide:check-circle" data-width="18" style="color: #D4A843;"></span>
+    <span id="toastMsg">Acción completada</span>
+</div>
+
+<script>
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('active');
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    revealElements.forEach(el => observer.observe(el));
+
+    const progress70 = document.getElementById('progress70');
+    const progress30 = document.getElementById('progress30');
+    const progressObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                if (entry.target.id === 'progress70') entry.target.classList.add('active-70');
+                else if (entry.target.id === 'progress30') entry.target.classList.add('active-30');
+            }
+        });
+    }, { threshold: 0.5 });
+    if (progress70) progressObserver.observe(progress70);
+    if (progress30) progressObserver.observe(progress30);
+
+    const sections = ['header', 'section-1', 'section-2', 'section-3', 'section-4', 'section-5', 'section-6'];
+    const dots = document.querySelectorAll('.side-dot');
+
+    function updateActiveDot() {
+        let current = 'header';
+        sections.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= window.innerHeight / 2) current = id;
+            }
+        });
+        dots.forEach(dot => dot.classList.toggle('active', dot.dataset.section === current));
+    }
+
+    window.addEventListener('scroll', updateActiveDot, { passive: true });
+
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            const target = document.getElementById(dot.dataset.section);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+        toastMsg.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+            toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2500);
+    }
+
+    function downloadPDF() {
+        showToast('Preparando documento para descarga...');
+        setTimeout(() => { window.print(); }, 600);
+    }
+
+    window.addEventListener('load', () => {
+        document.querySelectorAll('#header .reveal').forEach(el => el.classList.add('active'));
+        updateActiveDot();
+    });
+</script>
+
+</body>
+</html>
